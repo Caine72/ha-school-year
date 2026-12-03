@@ -105,10 +105,10 @@ jobs:
         env:
           HA_VERSION: ${{ matrix.ref }}
         run: |
-          if [[ "${HA_VERSION}" = 2026.11.* ]]; then
+          if [[ "${HA_VERSION}" = 2026.11.* || "${HA_VERSION}" = 2026.12.* ]]; then
             # pytest-homeassistant-custom-component has not yet caught up with
-            # the 2026.11 Core internals. Keep coverage meaningful without
-            # making this integration depend on that unrelated compatibility lag.
+            # these Core releases. The plugin fails at startup on 2026.12.
+            echo "Core ${HA_VERSION}: running parser tests and integration import checks"
             PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -q --noconftest tests/test_parser.py
             .venv/bin/python -c '
             import custom_components.school_year.binary_sensor

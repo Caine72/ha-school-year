@@ -1,5 +1,8 @@
 homeassistant>=2026.6.0
 pytest>=8.0
-pytest-homeassistant-custom-component>=0.13.0
+pytest-homeassistant-custom-component==0.13.375
+# The plugin pins Home Assistant (2026.10.4); habluetooth must match what that release pins.
+# Update these two together.
+habluetooth==7.1.2
 ruff>=0.12.0
 voluptuous-serialize>=2.7.0

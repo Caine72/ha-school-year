@@ -8,7 +8,7 @@ from homeassistant.const import CONF_URL
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import config_validation as cv
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from voluptuous_serialize import convert
 
 from custom_components.school_year.config_flow import _schema
@@ -97,7 +97,7 @@ async def test_user_flow_reports_source_failures(
 
 async def test_options_flow_validates_and_reloads(hass: HomeAssistant) -> None:
     """Saving valid options uses Home Assistant's automatic reload flow."""
-    entry = MockConfigEntry(domain=DOMAIN, unique_id=DOMAIN, data=USER_INPUT)
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=DOMAIN, data=USER_INPUT, minor_version=5)
     entry.add_to_hass(hass)
 
     with (

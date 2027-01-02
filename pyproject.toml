@@ -1,5 +1,8 @@
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# respx imports httpx before the Home Assistant test plugin can alias it.
+addopts = "-p no:respx"
 pythonpath = ["."]
 testpaths = ["tests"]
 

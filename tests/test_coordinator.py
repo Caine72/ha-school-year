@@ -4,7 +4,7 @@ from datetime import datetime
 from unittest.mock import MagicMock, patch
 
 from homeassistant.core import HomeAssistant, is_callback
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.school_year.const import DOMAIN
 from custom_components.school_year.coordinator import SchoolYearCoordinator

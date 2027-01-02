@@ -97,26 +97,8 @@ jobs:
         run: |
           uv venv .venv --python "${pythonLocation}/bin/python"
           uv pip install --python .venv/bin/python \
-            pytest-homeassistant-custom-component \
+            "homeassistant==${HA_VERSION}" \
+            "pytest-homeassistant==${HA_VERSION}" \
             voluptuous-serialize
-          uv pip install --python .venv/bin/python --upgrade \
-            "homeassistant==${HA_VERSION}"
-      - name: Run compatibility checks
-        env:
-          HA_VERSION: ${{ matrix.ref }}
-        run: |
-          if [[ "${HA_VERSION}" = 2026.11.* || "${HA_VERSION}" = 2026.12.* ]]; then
-            # pytest-homeassistant-custom-component has not yet caught up with
-            # these Core releases. The plugin fails at startup on 2026.12.
-            echo "Core ${HA_VERSION}: running parser tests and integration import checks"
-            PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -q --noconftest tests/test_parser.py
-            .venv/bin/python -c '
-            import custom_components.school_year.binary_sensor
-            import custom_components.school_year.calendar
-            import custom_components.school_year.config_flow
-            import custom_components.school_year.coordinator
-            import custom_components.school_year.sensor
-            '
-          else
-            .venv/bin/pytest -q
-          fi
+      - name: Run behavioral test suite
+        run: .venv/bin/pytest -q
